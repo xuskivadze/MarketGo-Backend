@@ -19,7 +19,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("FreePolicy", policy =>
+    options.AddPolicy("AllowAll", policy =>
     {
         policy.AllowAnyOrigin() 
               .AllowAnyHeader()
@@ -60,8 +60,6 @@ builder.Services.AddAuthentication("Bearer")
         };
     });
 
-
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -74,7 +72,7 @@ app.UseSwaggerUI(c =>
 
 app.UseHttpsRedirection();
 
-app.UseCors("FreePolicy");
+app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();
