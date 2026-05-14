@@ -20,11 +20,7 @@ namespace ShopNet.Entity
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal? DiscountPrice { get; set; }
-
-        [Column(TypeName = "datetime")] 
         public DateTime? DiscountStartDate { get; set; }
-
-        [Column(TypeName = "datetime")] 
         public DateTime? DiscountEndDate { get; set; }
         public string Brand { get; set; } = string.Empty;
 
